@@ -1,7 +1,16 @@
+import { Routes, Route, Navigate } from "react-router-dom";
+import Register from "./pages/Register";
+
+const LoginPlaceholder = () => (
+  <div className="flex min-h-screen items-center justify-center">Login page coming next</div>
+);
+
 export default function App() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-100">
-      <h1 className="text-3xl font-bold text-indigo-600">Expense Tracker</h1>
-    </div>
-  )
+    <Routes>
+      <Route path="/register" element={<Register />} />
+      <Route path="/login" element={<LoginPlaceholder />} />
+      <Route path="*" element={<Navigate to="/register" replace />} />
+    </Routes>
+  );
 }
