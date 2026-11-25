@@ -9,3 +9,8 @@ venv/
 .vscode/
 .idea/
 .DS_Store
+node_modules/
+dist/
+build/
+*.local
+*.log
