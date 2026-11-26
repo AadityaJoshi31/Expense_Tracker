@@ -1,6 +1,6 @@
 from pydantic import BaseModel, EmailStr
 from datetime import datetime
-from typing import Optional
+from typing import Optional, List
 from decimal import Decimal
 
 class UserBase(BaseModel):
@@ -70,6 +70,12 @@ class ExpenseResponse(ExpenseBase):
 
     class Config:
         from_attributes = True
+
+class ExpensePage(BaseModel):
+    items: List[ExpenseResponse]
+    total: int
+    page: int
+    limit: int
 
 
 class LoginRequest(BaseModel):

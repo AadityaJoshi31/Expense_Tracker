@@ -5,6 +5,8 @@ export default function Button({ loading, disabled, variant = "secondary", child
     ? "cursor-not-allowed border-gray-300 bg-gray-200 text-gray-400"
     : variant === "primary"
     ? "border-primary bg-primary text-white hover:opacity-90"
+    : variant === "danger"
+    ? "border-danger bg-danger text-white hover:opacity-90"
     : "border-field-border bg-field text-ink hover:bg-gray-200";
 
   return (

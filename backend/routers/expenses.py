@@ -1,9 +1,9 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 from sqlalchemy import extract
 from database import get_db
 from models import Expense, Categories, User
-from schemas import ExpenseCreate, ExpenseResponse, ExpenseUpdate
+from schemas import ExpenseCreate, ExpenseResponse, ExpenseUpdate, ExpensePage
 from typing import List, Optional
 from auth.dependencies import get_current_user
 
@@ -20,20 +20,33 @@ def create_expense(expense: ExpenseCreate, db: Session = Depends(get_db), curren
     db.refresh(new_expense)
     return new_expense
 
-@router.get("/", response_model=List[ExpenseResponse])
-def get_expenses(month: Optional[int] = None, year: Optional[int] = None, category_id : Optional[int] = None, page: int = 1, limit: int = 10, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
-    skip = (page-1) * limit
+@router.get("/", response_model=ExpensePage)
+def get_expenses(
+    month: Optional[int] = Query(None, ge=1, le=12),
+    year: Optional[int] = None,
+    category_id: Optional[int] = None,
+    page: int = Query(1, ge=1),
+    limit: int = Query(10, ge=1, le=100),
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
     query = db.query(Expense).filter(Expense.user_id == current_user.id)
+
     if month:
-        query = query.filter(extract('month', Expense.date) == month)
+        query = query.filter(extract("month", Expense.date) == month)
     if year:
-        query = query.filter(extract('year', Expense.date) == year)
+        query = query.filter(extract("year", Expense.date) == year)
     if category_id:
         query = query.filter(Expense.category_id == category_id)
-    
-    expenses = query.offset(skip).limit(limit).all()
-    if not expenses:
-        raise HTTPException(status_code=404, detail= "No Expenses Found")
+
+    total = query.count()
+    items = (
+        query.order_by(Expense.date.desc(), Expense.id.desc())
+        .offset((page - 1) * limit)
+        .limit(limit)
+        .all()
+    )
+    return {"items": items, "total": total, "page": page, "limit": limit}
     return expenses
 
 

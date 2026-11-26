@@ -38,3 +38,32 @@ export const LogoutIcon = () => (
     <path d="M21 12H9" />
   </svg>
 );
+
+export const EditIcon = () => (
+  <svg {...base} width={18} height={18}>
+    <path d="M12 20h9" />
+    <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" />
+  </svg>
+);
+
+export const TrashIcon = () => (
+  <svg {...base} width={18} height={18}>
+    <path d="M3 6h18" />
+    <path d="M8 6V4h8v2" />
+    <path d="M6 6l1 14h10l1-14" />
+    <path d="M10 11v5M14 11v5" />
+  </svg>
+);
+
+export const WarningIcon = () => (
+  <svg {...base} width={18} height={18}>
+    <circle cx="12" cy="12" r="10" />
+    <path d="M12 8v5M12 16.5v.01" />
+  </svg>
+);
+
+export const ChevronIcon = () => (
+  <svg {...base} width={16} height={16}>
+    <path d="M6 9l6 6 6-6" />
+  </svg>
+);
