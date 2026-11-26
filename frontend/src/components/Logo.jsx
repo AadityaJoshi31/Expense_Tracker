@@ -1,11 +1,11 @@
-import logo from "../assets/Logo.png";
+import logo from "../assets/logo.png";
 
-export default function Logo() {
+export default function Logo({ className = "mx-auto h-12 w-12" }) {
   return (
     <img
       src={logo}
       alt="Expense Tracker logo"
-      className="mx-auto h-12 w-12 rounded-full object-contain"
+      className={`${className} rounded-full object-contain`}
     />
   );
 }
