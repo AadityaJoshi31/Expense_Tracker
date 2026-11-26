@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useState, useId } from "react";
 
 const EyeIcon = ({ off }) => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+  <svg className="block" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
     {off ? (
       <>
         <path d="M17.94 17.94A10.94 10.94 0 0 1 12 20C5 20 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94" />
@@ -18,37 +18,43 @@ const EyeIcon = ({ off }) => (
 );
 
 const ErrorIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24">
+  <svg className="block" width="20" height="20" viewBox="0 0 24 24">
     <circle cx="12" cy="12" r="10" className="fill-danger" />
     <path d="M8 8l8 8M16 8l-8 8" stroke="white" strokeWidth="2" strokeLinecap="round" />
   </svg>
 );
 
-export default function Input({ type = "text", error, ...props }) {
+export default function Input({ type = "text", label, error, invalid, ...props }) {
   const [show, setShow] = useState(false);
+  const id = useId();
   const isPassword = type === "password";
+  const hasError = Boolean(error) || Boolean(invalid);
 
   return (
     <div>
+      {label && (
+        <label htmlFor={id} className="mb-1 block text-sm font-medium text-ink">
+          {label}
+        </label>
+      )}
       <div className="relative">
         <input
+          id={id}
           {...props}
           type={isPassword && show ? "text" : type}
           className={`h-10 w-full rounded-md border px-3 text-sm text-ink outline-none placeholder:text-muted focus:ring-2 focus:ring-primary/30 ${
-            error
-              ? "border-danger bg-danger-soft"
-              : "border-field-border bg-field"
+            hasError ? "border-danger bg-danger-soft" : "border-field-border bg-field"
           } ${isPassword ? "pr-10" : ""}`}
         />
         {isPassword && (
-          <div className="absolute right-3 top-1/2 -translate-y-1/2">
+          <div className="absolute right-3 top-1/2 flex -translate-y-1/2 items-center">
             {error ? (
               <ErrorIcon />
             ) : (
               <button
                 type="button"
                 onClick={() => setShow((s) => !s)}
-                className="text-muted hover:text-ink"
+                className="flex items-center justify-center text-muted hover:text-ink"
                 aria-label={show ? "Hide password" : "Show password"}
               >
                 <EyeIcon off={show} />

@@ -28,7 +28,7 @@ export default function Register() {
   const handleChange = (e) => {
     const { name, value } = e.target;
     setForm((f) => ({ ...f, [name]: value }));
-    // clear this field's error and the banner as the user fixes things
+    
     setErrors((prev) => {
       const { [name]: _removed, ...rest } = prev;
       return rest;
