@@ -14,8 +14,8 @@ class User(Base):
     created_at= Column(DateTime, server_default= func.now())
     updated_at= Column(DateTime, server_default= func.now(), onupdate= func.now())
 
-    expenses= relationship("Expense", back_populates= "user")
-    categories= relationship("Categories", back_populates= "user")
+    expenses= relationship("Expense", back_populates= "user", cascade="all, delete-orphan")
+    categories= relationship("Categories", back_populates= "user", cascade="all, delete-orphan")
 
 
 class Expense(Base):
@@ -45,4 +45,4 @@ class Categories(Base):
     user_id= Column(Integer, ForeignKey("user.id"), nullable= False)
 
     user= relationship("User", back_populates= "categories")
-    expenses= relationship("Expense", back_populates= "category")
+    expenses= relationship("Expense", back_populates= "category", cascade="all, delete-orphan")

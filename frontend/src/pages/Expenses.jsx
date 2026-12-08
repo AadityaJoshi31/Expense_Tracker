@@ -7,7 +7,7 @@ import CategoryBadge from "../components/CategoryBadge";
 import Pagination from "../components/Pagination";
 import ExpenseModal from "../components/ExpenseModal";
 import ConfirmDialog from "../components/ConfirmDialog";
-import { EditIcon, TrashIcon, WarningIcon } from "../components/icons";
+import { EditIcon, TrashIcon, WarningIcon } from "../components/Icons";
 import { WalletIllustration, SearchDocIllustration } from "../components/illustrations";
 
 const MONTHS = [
