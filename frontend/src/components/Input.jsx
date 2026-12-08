@@ -24,11 +24,12 @@ const ErrorIcon = () => (
   </svg>
 );
 
-export default function Input({ type = "text", label, error, invalid, ...props }) {
+export default function Input({ type = "text", label, error, invalid, errorIcon, ...props }) {
   const [show, setShow] = useState(false);
   const id = useId();
   const isPassword = type === "password";
   const hasError = Boolean(error) || Boolean(invalid);
+  const showErrorIcon = hasError && (isPassword ? Boolean(error) : errorIcon);
 
   return (
     <div>
@@ -44,11 +45,11 @@ export default function Input({ type = "text", label, error, invalid, ...props }
           type={isPassword && show ? "text" : type}
           className={`h-10 w-full rounded-md border px-3 text-sm text-ink outline-none placeholder:text-muted focus:ring-2 focus:ring-primary/30 ${
             hasError ? "border-danger bg-danger-soft" : "border-field-border bg-field"
-          } ${isPassword ? "pr-10" : ""}`}
+          } ${isPassword || errorIcon ? "pr-10" : ""}`}
         />
-        {isPassword && (
+        {(isPassword || showErrorIcon) && (
           <div className="absolute right-3 top-1/2 flex -translate-y-1/2 items-center">
-            {error ? (
+            {showErrorIcon ? (
               <ErrorIcon />
             ) : (
               <button

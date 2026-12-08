@@ -2,36 +2,43 @@ import { useState } from "react";
 import api from "../api/client";
 import Modal from "./Modal";
 import Input from "./Input";
-import Select from "./Select";
 import Button from "./Button";
+import CategorySelect from "./CategorySelect";
+import { InfoCircleIcon } from "./Icons";
 
 const today = () => new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD
+const AMOUNT_RE = /^\d+(\.\d{1,2})?$/;
 
 export default function ExpenseModal({ expense, categories, onClose, onSaved }) {
   const isEdit = Boolean(expense);
   const [form, setForm] = useState({
-    amount: expense ? String(Number(expense.amount)) : "",
+    amount: expense ? Number(expense.amount).toFixed(2) : "",
     description: expense?.description ?? "",
     category_id: expense ? String(expense.category_id) : "",
     date: expense ? expense.date.slice(0, 10) : today(),
   });
   const [errors, setErrors] = useState({});
-  const [serverError, setServerError] = useState("");
+  const [banner, setBanner] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
+  const hasErrors = Object.keys(errors).length > 0;
+
+  const setField = (name, value) => {
     setForm((f) => ({ ...f, [name]: value }));
-    setErrors((prev) => ({ ...prev, [name]: undefined }));
-    setServerError("");
+    setErrors((prev) => {
+      const { [name]: _removed, ...rest } = prev;
+      return rest;
+    });
+    setBanner("");
   };
+  const handleChange = (e) => setField(e.target.name, e.target.value);
 
   const validate = () => {
     const found = {};
-    if (!(Number(form.amount) > 0)) found.amount = "Enter an amount greater than 0.";
-    if (!form.description.trim()) found.description = "Description is required.";
-    if (!form.category_id) found.category_id = "Choose a category.";
-    if (!form.date) found.date = "Choose a date.";
+    if (!AMOUNT_RE.test(form.amount) || Number(form.amount) <= 0) found.amount = true;
+    if (!form.description.trim()) found.description = true;
+    if (!form.category_id) found.category_id = true;
+    if (!form.date) found.date = true;
     return found;
   };
 
@@ -40,6 +47,7 @@ export default function ExpenseModal({ expense, categories, onClose, onSaved }) 
     const found = validate();
     if (Object.keys(found).length) {
       setErrors(found);
+      setBanner("Please fill in all required fields.");
       return;
     }
 
@@ -56,40 +64,80 @@ export default function ExpenseModal({ expense, categories, onClose, onSaved }) 
       else await api.post("/expenses/", payload);
       onSaved();
     } catch {
-      setServerError("Couldn't save the expense. Please try again.");
+      setBanner("Couldn't save the expense. Please try again.");
       setLoading(false);
     }
   };
 
   return (
-    <Modal title={isEdit ? "Edit expense" : "Add expense"} onClose={onClose}>
-      <form onSubmit={handleSubmit} noValidate className="space-y-4">
-        {serverError && (
-          <div role="alert" className="rounded-md bg-danger px-3 py-2 text-sm text-white">
-            {serverError}
+    <Modal label={isEdit ? "Edit expense" : "Add expense"} onClose={onClose}>
+      <form onSubmit={handleSubmit} noValidate>
+        <div className="px-8 pb-5 pt-7">
+          <h2 className="text-xl font-semibold">{isEdit ? "Edit expense" : "Add expense"}</h2>
+
+          <div className="mt-5 space-y-4">
+            {banner && (
+              <div role="alert" className="flex items-center gap-2 rounded-md border border-danger/40 bg-danger-soft px-3 py-2 text-sm text-danger">
+                <InfoCircleIcon />
+                {banner}
+              </div>
+            )}
+
+            <Input
+              label="Amount"
+              name="amount"
+              inputMode="decimal"
+              placeholder="0.00"
+              autoComplete="off"
+              value={form.amount}
+              onChange={handleChange}
+              invalid={errors.amount}
+              errorIcon
+            />
+
+            <div>
+              <label htmlFor="description" className="mb-1 block text-sm font-medium text-ink">
+                Description
+              </label>
+              <textarea
+                id="description"
+                name="description"
+                rows={3}
+                maxLength={255}
+                placeholder="max 255 chars"
+                value={form.description}
+                onChange={handleChange}
+                className={`w-full resize-y rounded-md border px-3 py-2 text-sm text-ink outline-none placeholder:text-muted focus:ring-2 focus:ring-primary/30 ${
+                  errors.description ? "border-danger bg-danger-soft" : "border-field-border bg-field"
+                }`}
+              />
+              <p className="mt-1 text-xs text-muted">(max 255 chars)</p>
+            </div>
+
+            <CategorySelect
+              label="Category"
+              categories={categories}
+              value={form.category_id}
+              onChange={(v) => setField("category_id", v)}
+              invalid={errors.category_id}
+            />
+
+            <Input
+              label="Date"
+              name="date"
+              type="date"
+              value={form.date}
+              onChange={handleChange}
+              invalid={errors.date}
+            />
           </div>
-        )}
+        </div>
 
-        <Input label="Amount" name="amount" type="number" min="0" step="0.01" placeholder="0.00"
-          value={form.amount} onChange={handleChange} error={errors.amount} />
-
-        <Input label="Description" name="description" maxLength={255} placeholder="What was it for?"
-          value={form.description} onChange={handleChange} error={errors.description} />
-
-        <Select label="Category" name="category_id" fullWidth
-          value={form.category_id} onChange={handleChange} error={errors.category_id}>
-          <option value="">Select a category</option>
-          {categories.map((c) => (
-            <option key={c.id} value={c.id}>{c.name}</option>
-          ))}
-        </Select>
-
-        <Input label="Date" name="date" type="date"
-          value={form.date} onChange={handleChange} error={errors.date} />
-
-        <div className="grid grid-cols-2 gap-3 pt-2">
-          <Button type="button" onClick={onClose}>Cancel</Button>
-          <Button type="submit" variant="primary" loading={loading}>Save</Button>
+        <div className="flex justify-end gap-3 border-t border-gray-200 px-6 py-4">
+          <Button type="button" compact onClick={onClose}>Cancel</Button>
+          <Button type="submit" compact variant="primary" loading={loading} disabled={hasErrors}>
+            Save
+          </Button>
         </div>
       </form>
     </Modal>

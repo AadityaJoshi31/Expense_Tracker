@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-export default function Modal({ title, onClose, children }) {
+export default function Modal({ label, onClose, width = "max-w-md", children }) {
   useEffect(() => {
     const onKey = (e) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
@@ -9,16 +9,15 @@ export default function Modal({ title, onClose, children }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-gray-900/50 px-4"
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}
     >
       <div
         role="dialog"
         aria-modal="true"
-        aria-label={title}
-        className="w-full max-w-md rounded-lg bg-white p-8 shadow-xl"
+        aria-label={label}
+        className={`w-full ${width} rounded-lg bg-white shadow-xl`}
       >
-        <h2 className="mb-6 text-xl font-semibold">{title}</h2>
         {children}
       </div>
     </div>

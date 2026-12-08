@@ -1,4 +1,4 @@
-export default function Button({ loading, disabled, variant = "secondary", children, ...props }) {
+export default function Button({ loading, disabled, variant = "secondary", compact, children, ...props }) {
   const isDisabled = disabled || loading;
 
   const styles = isDisabled
@@ -9,11 +9,13 @@ export default function Button({ loading, disabled, variant = "secondary", child
     ? "border-danger bg-danger text-white hover:opacity-90"
     : "border-field-border bg-field text-ink hover:bg-gray-200";
 
+  const size = compact ? "h-9 px-4" : "h-10 w-full";
+
   return (
     <button
       {...props}
       disabled={isDisabled}
-      className={`h-10 w-full rounded-md border text-sm font-medium transition ${styles}`}
+      className={`${size} rounded-md border text-sm font-medium transition ${styles}`}
     >
       {loading ? "Please wait..." : children}
     </button>

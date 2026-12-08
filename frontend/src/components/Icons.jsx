@@ -67,3 +67,29 @@ export const ChevronIcon = () => (
     <path d="M6 9l6 6 6-6" />
   </svg>
 );
+
+export const AlertTriangleIcon = ({ size = 28, filled = false }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" strokeLinecap="round" strokeLinejoin="round" className="block">
+    <path
+      d="M12 3.5l9.5 16.5h-19z"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      fill={filled ? "currentColor" : "none"}
+    />
+    <path d="M12 10v4.5M12 17.5v.01" stroke={filled ? "white" : "currentColor"} strokeWidth="2" />
+  </svg>
+);
+
+export const InfoCircleIcon = () => (
+  <svg {...base} width={16} height={16}>
+    <circle cx="12" cy="12" r="10" />
+    <path d="M12 8v5M12 16.5v.01" />
+  </svg>
+);
+
+export const CalendarIcon = () => (
+  <svg {...base} width={18} height={18}>
+    <rect x="3" y="5" width="18" height="16" rx="2" />
+    <path d="M3 10h18M8 3v4M16 3v4" />
+  </svg>
+);
