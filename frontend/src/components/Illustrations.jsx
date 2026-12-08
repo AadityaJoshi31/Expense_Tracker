@@ -30,3 +30,13 @@ export const SearchDocIllustration = () => (
     <path d="M66 66l12 12" strokeWidth="3" />
   </svg>
 );
+
+export const BoxIllustration = () => (
+  <svg {...props} stroke="#a3aebf" width={104} height={104}>
+    <path d="M12 36l36-14 36 14-36 14z" />
+    <path d="M12 36v32l36 14V50" />
+    <path d="M84 36v32L48 82" />
+    <path d="M12 36L24 20l24 8M84 36L72 20 48 28" />
+    <path d="M45 62a4 4 0 1 1 5 4v3M48 75v.01" />
+  </svg>
+);

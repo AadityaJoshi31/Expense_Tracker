@@ -1,4 +1,4 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, Field
 from datetime import datetime
 from typing import Optional, List
 from decimal import Decimal
@@ -22,12 +22,11 @@ class UserUpdate(BaseModel):
     name: Optional[str] = None
     email: Optional[EmailStr] = None
 
-
 class CategoryBase(BaseModel):
-    name: str
-    description: Optional[str] = None
-    color: Optional[str] = "#999999"
-    icon: Optional[str] = "tag"
+    name: str = Field(min_length=1, max_length=50)
+    description: Optional[str] = Field(default=None, max_length=255)
+    color: Optional[str] = Field(default="#999999", pattern=r"^#[0-9a-fA-F]{6}$")
+    icon: Optional[str] = Field(default="tag", max_length=50)
 
 class CategoryCreate(CategoryBase):
     pass
