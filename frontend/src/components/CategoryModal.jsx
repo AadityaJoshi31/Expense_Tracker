@@ -73,13 +73,13 @@ export default function CategoryModal({ category, onClose, onSaved }) {
     }`;
 
   return (
-    <Modal label={isEdit ? "Edit category" : "Add category"} onClose={onClose}>
+    <Modal label={isEdit ? "Edit category" : "Add category"} onClose={onClose} width="max-w-lg">
       <form onSubmit={handleSubmit} noValidate>
         <h2 className="border-b border-gray-200 px-6 py-4 text-lg font-semibold">
           {isEdit ? "Edit category" : "Add category"}
         </h2>
 
-        <div className="max-h-[calc(100vh-14rem)] space-y-5 overflow-y-auto px-6 py-5">
+        <div className="max-h-[calc(100vh-14rem)] space-y-5 overflow-y-auto overflow-x-hidden px-6 py-5">
           {banner && (
             <div role="alert" className="flex items-center gap-2 rounded-md border border-danger/40 bg-danger-soft px-3 py-2 text-sm text-danger">
               <InfoCircleIcon />
@@ -133,27 +133,34 @@ export default function CategoryModal({ category, onClose, onSaved }) {
           {/* color */}
           <div>
             <span className="mb-2 block text-sm font-medium">Color</span>
-            <div className="flex items-start justify-between gap-4">
-              <div className="grid grid-cols-7 gap-2.5">
-                {PRESETS.map((c) => (
-                  <button
-                    key={c}
-                    type="button"
-                    aria-label={`Color ${c}`}
-                    onClick={() => setField("color", c)}
-                    className={`h-6 w-6 rounded-full ${
-                      form.color.toLowerCase() === c.toLowerCase() ? "ring-2 ring-ink ring-offset-2" : ""
-                    }`}
-                    style={{ backgroundColor: c }}
-                  />
-                ))}
-              </div>
+
+            <div className="grid w-fit grid-cols-7 gap-3 p-1">
+              {PRESETS.map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  aria-label={`Color ${c}`}
+                  onClick={() => setField("color", c)}
+                  className={`h-7 w-7 shrink-0 rounded-full ${
+                    form.color.toLowerCase() === c.toLowerCase() ? "ring-2 ring-ink ring-offset-2" : ""
+                  }`}
+                  style={{ backgroundColor: c }}
+                />
+              ))}
+            </div>
+
+            <div className="mt-3 flex items-center gap-3">
+              <span
+                className="h-10 w-10 shrink-0 rounded-md border border-field-border"
+                style={{ backgroundColor: color }}
+                aria-hidden="true"
+              />
               <input
                 aria-label="Hex color"
                 value={form.color}
                 onChange={handleColorText}
                 spellCheck={false}
-                className={`h-10 w-28 shrink-0 uppercase ${fieldClass(errors.color)}`}
+                className={`h-10 w-32 uppercase ${fieldClass(errors.color)}`}
               />
             </div>
             {errors.color && <p className="mt-1 text-xs text-danger">{errors.color}</p>}

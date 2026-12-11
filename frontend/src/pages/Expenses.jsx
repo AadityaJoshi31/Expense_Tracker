@@ -18,8 +18,10 @@ const THIS_YEAR = new Date().getFullYear();
 const YEARS = Array.from({ length: 6 }, (_, i) => THIS_YEAR - i);
 const EMPTY_FILTERS = { month: "", year: "", category: "" };
 
+const CURRENCY = "Rs";
+
 const money = (v) =>
-  `$${Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  `${CURRENCY} ${Number(v).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 const formatDate = (d) => new Date(d).toLocaleDateString("en-GB");
 
 function SkeletonRows() {
@@ -47,11 +49,11 @@ export default function Expenses() {
   const [error, setError] = useState("");
   const [refreshKey, setRefreshKey] = useState(0);
 
-  const [modal, setModal] = useState(null); // null | { expense: object | null }
+  const [modal, setModal] = useState(null); 
   const [toDelete, setToDelete] = useState(null);
   const [deleting, setDeleting] = useState(false);
 
-  // categories (for the filter, the badges and the modal)
+  
   useEffect(() => {
     let cancelled = false;
     api
@@ -66,7 +68,7 @@ export default function Expenses() {
     };
   }, []);
 
-  // expenses, refetched whenever filters, page, page size or refreshKey change
+  
   useEffect(() => {
     let cancelled = false;
     const params = { page, limit };
