@@ -18,7 +18,7 @@ const THIS_YEAR = new Date().getFullYear();
 const YEARS = Array.from({ length: 6 }, (_, i) => THIS_YEAR - i);
 const EMPTY_FILTERS = { month: "", year: "", category: "" };
 
-const CURRENCY = "Rs";
+const CURRENCY = "Rs.";
 
 const money = (v) =>
   `${CURRENCY} ${Number(v).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
