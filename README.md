@@ -4,9 +4,9 @@ A small full-stack app for keeping track of where your money goes. You sign up, 
 
 I built it as a portfolio project to learn how a real login-protected web app fits together, from the database all the way to the buttons. The backend is FastAPI with MySQL, and the frontend is React. The screens were designed in Figma first, then built to match.
 
+![Login page](docs/screenshots/login_page.png)
 ![Expenses page](docs/screenshots/expenses.png)
 ![Categories page](docs/screenshots/categories.png)
-![Login page](docs/screenshots/login_page.png)
 
 ## What it does
 
