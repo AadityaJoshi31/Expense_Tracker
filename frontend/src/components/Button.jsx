@@ -7,6 +7,8 @@ export default function Button({ loading, disabled, variant = "secondary", compa
     ? "border-primary bg-primary text-white hover:opacity-90"
     : variant === "danger"
     ? "border-danger bg-danger text-white hover:opacity-90"
+    : variant === "danger-outline"
+    ? "border-danger bg-white text-danger hover:bg-danger-soft"
     : "border-field-border bg-field text-ink hover:bg-gray-200";
 
   const size = compact ? "h-9 px-4" : "h-10 w-full";

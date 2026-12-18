@@ -93,3 +93,10 @@ export const CalendarIcon = () => (
     <path d="M3 10h18M8 3v4M16 3v4" />
   </svg>
 );
+
+export const CheckCircleIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" className="block shrink-0">
+    <circle cx="12" cy="12" r="10" fill="currentColor" />
+    <path d="M7.5 12.5l3 3 6-6.5" stroke="white" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
