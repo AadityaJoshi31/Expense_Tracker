@@ -94,11 +94,3 @@ npm run dev
 ```
 
 Open `http://localhost:3000`, register an account, and you're in. The frontend expects the API at `http://127.0.0.1:8000`. If yours runs somewhere else, change it in `frontend/src/api/client.js`.
-
-## Things worth knowing
-
-- **Deleting a category deletes its expenses too.** The delete dialog says so, but it's worth knowing before you click. Deleting your account removes everything you've made.
-- **Your email can't be changed from the profile page.** Changing it safely needs a verification step I haven't built.
-- **The token lives in `localStorage`.** That's fine for a project like this, but a production app would be better off with httpOnly cookies.
-- **There's no database migration tool.** The tables are created on startup, so if you change a model you'll need to alter the table yourself or drop and recreate it.
-- **`bcrypt` is pinned to 4.0.1** because newer versions don't get along with passlib.
